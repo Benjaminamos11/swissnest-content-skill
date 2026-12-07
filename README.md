@@ -29,7 +29,7 @@ Open the **Terminal** app (Spotlight: press ⌘ Space, type «Terminal», press 
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Then make it available in Terminal:
+Then make it available in Terminal (Macs with an M1 chip or newer; on older Intel Macs skip this line):
 
 ```bash
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile && eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -44,7 +44,7 @@ brew install node ffmpeg python@3.11 git gh
 **3. The free voice** (Kokoro, runs on your Mac; about 350 MB is downloaded the first time a voice is made):
 
 ```bash
-/opt/homebrew/bin/python3.11 -m venv ~/.venvs/hyperframes-tts && ~/.venvs/hyperframes-tts/bin/pip install kokoro-onnx soundfile
+"$(brew --prefix)/bin/python3.11" -m venv ~/.venvs/hyperframes-tts && ~/.venvs/hyperframes-tts/bin/pip install kokoro-onnx soundfile
 ```
 
 ```bash
