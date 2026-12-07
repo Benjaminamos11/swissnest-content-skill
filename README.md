@@ -16,7 +16,6 @@ The worked example is your guide [How to rent in Zurich if you're self-employed]
 |---|---|
 | **A Mac** | The steps below are for macOS. |
 | **A paid Claude plan** | Claude Pro is enough for posts. For videos, Claude Max is the safer choice: building a video uses a lot of Claude, and on Pro you may hit the usage limit in the middle of one. |
-| **A GitHub account** | Send Benjamin your GitHub username; you get an invitation by email to this private repository. Accept it before step 4. |
 | **About 30 minutes, once** | You type the commands below one by one into the Terminal app. Nothing here costs money except the Claude plan. |
 
 ## Setup (once)
@@ -35,10 +34,10 @@ Then make it available in Terminal (Macs with an M1 chip or newer; on older Inte
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile && eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
-**2. The tools for the video** (Node.js, FFmpeg, Python, Git, GitHub):
+**2. The tools for the video** (Node.js, FFmpeg, Python, Git):
 
 ```bash
-brew install node ffmpeg python@3.11 git gh
+brew install node ffmpeg python@3.11 git
 ```
 
 **3. The free voice** (Kokoro, runs on your Mac; about 350 MB is downloaded the first time a voice is made):
@@ -51,14 +50,10 @@ brew install node ffmpeg python@3.11 git gh
 echo 'export HYPERFRAMES_PYTHON="$HOME/.venvs/hyperframes-tts/bin/python"' >> ~/.zshrc && source ~/.zshrc
 ```
 
-**4. This repository** on your Mac, in a folder called `swissnest-content`. The first command signs you in to GitHub: choose *GitHub.com*, *HTTPS*, *Yes*, *Login with a web browser*, then follow the browser.
+**4. This repository** on your Mac, in a folder called `swissnest-content` (no GitHub account needed):
 
 ```bash
-gh auth login
-```
-
-```bash
-gh repo clone Benjaminamos11/swissnest-content-skill ~/swissnest-content
+git clone https://github.com/Benjaminamos11/swissnest-content-skill ~/swissnest-content
 ```
 
 **5. Claude Code** (Claude in the Terminal, with your Claude plan):
@@ -109,7 +104,7 @@ Your files land in `~/swissnest-content/content/<guide>/`: `post.md`, `video.mp4
 
 Before posting: watch the video once on your phone, and post it as a native video with the post text (alt text is in `post.md`).
 
-To get updates of this skill later: `cd ~/swissnest-content && git pull`.
+To get updates of this skill later: `cd ~/swissnest-content && git pull`. Your copy on your Mac keeps working even if this page is taken offline later.
 
 ---
 
