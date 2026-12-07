@@ -1,0 +1,314 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+  <style>
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PlayfairDisplay-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-400.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-500.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-600.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-700.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PTSerif-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-400.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-700.woff2") format("woff2");}
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      color: #f6f3ec;
+    }
+
+    /* ---- background: full-bleed deep sage field (lowest track) ---- */
+    [id="05-time-ground"] {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #52613f;
+    }
+
+    [id="05-time-stage"] {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      container-type: size;
+    }
+
+    /* ---- topbar: the spine (label left, nest mark on a cream disc right) + sand hairline ---- */
+    [id="05-time-topbar"] {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 112px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    [id="05-time-toplabel"] {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f6f3ec;
+      white-space: nowrap;
+    }
+    [id="05-time-markdisc"] {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #f6f3ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [id="05-time-mark"] {
+      display: block;
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+    }
+    [id="05-time-toprule"] {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 240px;
+      height: 2px;
+      background: #e3d6c4;
+    }
+
+    /* ---- headline: "The other cost: time." in headline sand, upper third ---- */
+    [id="05-time-headline"] {
+      position: absolute;
+      left: 64px;
+      top: 330px;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 116px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #e3d6c4;
+      white-space: nowrap;
+      font-optical-sizing: auto;
+    }
+
+    /* ---- flight arc (supporting): full-canvas SVG, coords = canvas px ---- */
+    [id="05-time-flight"] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible;
+    }
+    [id="05-time-arc"] {
+      fill: none;
+      stroke: #b9a590;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    [id="05-time-trail"] {
+      fill: none;
+      stroke: #f6f3ec;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+    [id="05-time-origin"] {
+      fill: #b9a590;
+    }
+    [id="05-time-dest"] {
+      fill: #52613f;
+      stroke: #b9a590;
+      stroke-width: 3;
+    }
+    [id="05-time-plane"] {
+      fill: #f6f3ec;
+    }
+
+    /* ---- hairline rules between the stacked lines (sand on sage) ---- */
+    [class~="05-time-rule"] {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      height: 2px;
+      background: #e3d6c4;
+      transform-origin: left center;
+    }
+    [id="05-time-rule-a"] { top: 1020px; }
+    [id="05-time-rule-b"] { top: 1200px; }
+
+    /* ---- the stacked pain lines (focal): title-card cream ---- */
+    [class~="05-time-line"] {
+      position: absolute;
+      left: 64px;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 94px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #f6f3ec;
+      white-space: nowrap;
+      font-optical-sizing: auto;
+    }
+    [id="05-time-line-2"] { top: 1056px; }
+    [id="05-time-line-3"] { top: 1236px; }
+
+    /* discrete text states: each chunk is shown/hidden whole at its voice cue */
+    [class~="05-time-chunk"] {
+      display: inline-block;
+    }
+    [id="05-time-cancel"] {
+      position: relative;
+      display: inline-block;
+    }
+    /* taupe strike through "cancelled" (a full rounded bar, drawn left to right) */
+    [id="05-time-strike"] {
+      position: absolute;
+      left: -0.04em;
+      right: -0.04em;
+      top: 0.6em;
+      height: 0.08em;
+      border-radius: 0.04em;
+      background: #b9a590;
+      transform-origin: left center;
+    }
+  </style>
+
+  <div id="root" data-composition-id="05-time" data-width="1080" data-height="1920" data-start="0" data-duration="6.5">
+    <div id="05-time-ground" class="clip" data-start="0" data-duration="6.5" data-track-index="0"></div>
+
+    <div id="05-time-stage" class="clip" data-start="0" data-duration="6.5" data-track-index="1">
+      <svg id="05-time-flight" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path id="05-time-arc" d="M 120 930 C 330 670, 750 670, 960 930" />
+        <path id="05-time-trail" d="M 120 930 C 330 670, 750 670, 960 930" />
+        <circle id="05-time-origin" cx="120" cy="930" r="9" />
+        <circle id="05-time-dest" cx="960" cy="930" r="16" />
+        <circle id="05-time-plane" cx="120" cy="930" r="10" />
+      </svg>
+
+      <div id="05-time-topbar">
+        <span id="05-time-toplabel">Renting in Zurich</span>
+        <div id="05-time-markdisc">
+          <img id="05-time-mark" src="public/swissnest-mark.png" alt="" />
+        </div>
+      </div>
+      <div id="05-time-toprule"></div>
+
+      <h1 id="05-time-headline"><span id="05-time-head-a" class="05-time-chunk">The other cost:</span><br /><span id="05-time-head-b" class="05-time-chunk">time.</span></h1>
+
+      <div id="05-time-rule-a" class="05-time-rule"></div>
+      <p id="05-time-line-2" class="05-time-line"><span id="05-time-l2a" class="05-time-chunk">Viewing</span> <span id="05-time-l2b" class="05-time-chunk"><span id="05-time-cancel">cancelled<span id="05-time-strike"></span></span>.</span></p>
+
+      <div id="05-time-rule-b" class="05-time-rule"></div>
+      <p id="05-time-line-3" class="05-time-line"><span id="05-time-l3a" class="05-time-chunk">Flat gone</span><br /><span id="05-time-l3b" class="05-time-chunk">before you land.</span></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var FID = "05-time";
+      var D = 6.0;
+      function el(name) { return document.getElementById(FID + "-" + name); }
+
+      // Voice cues (frame-local seconds)
+      var CUE = {
+        the: 0.05, time: 1.06, one: 1.67, viewing: 1.83, cancelled: 2.60,
+        next: 3.57, gone: 4.22, before: 4.48, land: 5.06
+      };
+
+      var tl = gsap.timeline({ paused: true });
+
+      // ---------- Scene 1 (0.0-1.4s): headline + flight arc draws ----------
+      tl.fromTo(el("head-a"),
+        { opacity: 0, y: 22 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, CUE.the);
+
+      var arc = el("arc");
+      var trail = el("trail");
+      var plane = el("plane");
+      var L = 0;
+      try { L = arc.getTotalLength(); } catch (e) { L = 0; }
+      if (!L || !isFinite(L)) L = 1000; // measured length preferred; slight overestimate as fallback
+      arc.style.strokeDasharray = L + " " + L;
+      arc.style.strokeDashoffset = String(L);
+      trail.style.strokeDasharray = L + " " + L;
+      trail.style.strokeDashoffset = String(L);
+
+      tl.fromTo(el("origin"), { attr: { r: 0 } }, { attr: { r: 9 }, duration: 0.25, ease: "power2.out" }, 0.3);
+      tl.fromTo(arc, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 0.35);
+      tl.fromTo(el("dest"), { attr: { r: 0 } }, { attr: { r: 16 }, duration: 0.3, ease: "power2.out" }, 1.05);
+
+      // plane dot appears on the origin, then flies the arc under the whole shot
+      function placePlane(p) {
+        var pt;
+        try { pt = arc.getPointAtLength(L * p); } catch (e) { pt = null; }
+        if (pt) {
+          plane.setAttribute("cx", pt.x.toFixed(2));
+          plane.setAttribute("cy", pt.y.toFixed(2));
+        }
+        trail.style.strokeDashoffset = String(L * (1 - p));
+      }
+      placePlane(0);
+      tl.fromTo(plane, { attr: { r: 0 } }, { attr: { r: 10 }, duration: 0.3, ease: "power2.out" }, 1.3);
+      var flight = { p: 0 };
+      // departs on "One", touches down inside the destination ring as the last line lands (Scene 4 hold from 5.0)
+      tl.fromTo(flight, { p: 0 }, {
+        p: 1, duration: 5.0 - CUE.one, ease: "sine.inOut",
+        onUpdate: function () { placePlane(flight.p); }
+      }, CUE.one);
+
+      // ---------- discrete-text-sequence: whole-chunk states at voice thresholds ----------
+      var CHUNKS = [el("head-b"), el("l2a"), el("l2b"), el("l3a"), el("l3b")];
+      var SEQUENCE = [
+        { t: 0.0, n: 0 },
+        { t: CUE.time, n: 1 },       // "time."
+        { t: CUE.viewing, n: 2 },    // "Viewing"
+        { t: CUE.cancelled, n: 3 },  // "cancelled."
+        { t: CUE.gone, n: 4 },       // "Flat gone"
+        { t: CUE.before, n: 5 }      // "before you land."
+      ];
+      function stateAt(time) {
+        for (var i = SEQUENCE.length - 1; i >= 0; i--) {
+          if (time >= SEQUENCE[i].t) return SEQUENCE[i].n;
+        }
+        return 0;
+      }
+      function applyState(n) {
+        for (var i = 0; i < CHUNKS.length; i++) {
+          CHUNKS[i].style.visibility = i < n ? "visible" : "hidden";
+        }
+      }
+      applyState(0);
+      var driver = { t: 0 };
+      tl.fromTo(driver, { t: 0 }, {
+        t: D, duration: D, ease: "none",
+        onUpdate: function () { applyState(stateAt(driver.t)); }
+      }, 0);
+
+      // each hard-cut chunk settles a few px as it appears (the cut itself stays instant)
+      for (var k = 1; k < SEQUENCE.length; k++) {
+        tl.fromTo(CHUNKS[SEQUENCE[k].n - 1],
+          { y: 14 },
+          { y: 0, duration: 0.34, ease: "power3.out" }, SEQUENCE[k].t);
+      }
+
+      // ---------- Scene 2 (1.4-3.2s): "Viewing cancelled." lands, strike draws on "cancelled" ----------
+      tl.fromTo(el("rule-a"), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 1.62);
+      tl.fromTo(el("strike"), { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power2.out" }, CUE.cancelled + 0.18);
+
+      // ---------- Scene 3 (3.2-5.0s): "Flat gone before you land." lands beneath ----------
+      tl.fromTo(el("rule-b"), { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 4.02);
+
+      // ---------- Scene 4 (5.0-end): hold still ----------
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[FID] = tl;
+    })();
+  </script>
+</template>

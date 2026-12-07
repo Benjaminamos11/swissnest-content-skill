@@ -1,0 +1,271 @@
+<template>
+  <style>
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PlayfairDisplay-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-400.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-500.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-600.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-700.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PTSerif-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-400.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-700.woff2") format("woff2");}
+
+    /* Frame root: styled by #root only (never a class on the composition root). */
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      container-type: size;
+      font-family: "PT Serif", serif;
+      color: #36302a;
+    }
+
+    /* ---- full-bleed ground (cream) + the faint lake-and-ridge horizon: background clip ---- */
+    [id="01-hook-ground"] {
+      position: absolute;
+      inset: 0;
+      background: #f6f3ec;
+    }
+    /* Low in the frame, well above the caption keep-out (svg spans y 1220-1460; cutoff 1594). */
+    [id="01-hook-horizon"] {
+      position: absolute;
+      left: 0;
+      top: 1220px;
+      width: 1080px;
+      height: 240px;
+      overflow: visible;
+    }
+    [id="01-hook-horizon"] path {
+      fill: none;
+      stroke: #b9a590;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ---- content clip ---- */
+    [id="01-hook-stage"] {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* topbar: the spine (label left, nest mark right) + green hairline under it */
+    [id="01-hook-topbar"] {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 112px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    [id="01-hook-toplabel"] {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #52613f;
+      white-space: nowrap;
+    }
+    [id="01-hook-markdisc"] {
+      width: 96px;
+      height: 96px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      border: 2px solid #52613f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [id="01-hook-mark"] {
+      display: block;
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+    }
+    [id="01-hook-toprule"] {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 240px;
+      height: 2px;
+      background: #52613f;
+      transform-origin: 0 50%;
+    }
+
+    /* the two-line question: `display` (Playfair 500, lh 1.02, -0.02em), left-aligned,
+       upper third; the widest line ("employed?") runs ~55-60% of the frame width */
+    [id="01-hook-headline"] {
+      position: absolute;
+      left: 64px;
+      top: 420px;
+      width: 900px;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 13cqw;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      font-optical-sizing: auto;
+      color: #52613f;
+    }
+    /* flex column: keeps the masks' negative margins from collapsing, so both
+       questions share the same 1.02 line pitch */
+    [class~="01-hook-q"] {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    [class~="01-hook-q2"] {
+      margin-top: 0.46em;
+    }
+    /* line mask for the rise: padded past the ascender/descender ink, margins cancel the pad */
+    [class~="01-hook-mask"] {
+      display: block;
+      overflow: hidden;
+      padding: 0.14em 0 0.2em;
+      margin: -0.14em 0 -0.2em;
+    }
+    [class~="01-hook-line"] {
+      display: block;
+      white-space: nowrap;
+    }
+    [id="01-hook-zurich"] {
+      color: #7a8466;
+    }
+  </style>
+
+  <div id="root" data-composition-id="01-hook" data-width="1080" data-height="1920" data-duration="3.1">
+    <!-- background: cream field + Zurich-lake hairline horizon (two thin taupe strokes) -->
+    <div id="01-hook-ground" class="clip" data-start="0" data-duration="3.1" data-track-index="0">
+      <svg id="01-hook-horizon" viewBox="0 0 1080 240" aria-hidden="true">
+        <!-- distant ridge: soft hills left, two calm peaks right of centre -->
+        <path
+          id="01-hook-ridge"
+          d="M -20 170 C 70 166, 130 140, 210 138 C 280 136, 320 158, 380 156 C 440 154, 480 118, 540 98 C 580 85, 600 66, 624 66 C 648 66, 668 92, 698 106 C 726 119, 750 122, 776 114 C 812 103, 842 80, 874 80 C 906 80, 934 106, 966 118 C 1006 132, 1050 142, 1100 146"
+        />
+        <!-- the lake's waterline -->
+        <path id="01-hook-water" d="M -20 204 C 320 200, 760 208, 1100 202" />
+      </svg>
+    </div>
+
+    <!-- foreground: top bar + the two-line question -->
+    <div id="01-hook-stage" class="clip" data-start="0" data-duration="3.1" data-track-index="1">
+      <div id="01-hook-topbar">
+        <span id="01-hook-toplabel">Renting in Zurich</span>
+        <div id="01-hook-markdisc">
+          <img id="01-hook-mark" src="public/swissnest-mark.png" alt="" />
+        </div>
+      </div>
+      <div id="01-hook-toprule"></div>
+
+      <h1 id="01-hook-headline">
+        <span class="01-hook-q 01-hook-q1">
+          <span class="01-hook-mask"><span id="01-hook-l1a" class="01-hook-line">Self-</span></span>
+          <span class="01-hook-mask"><span id="01-hook-l1b" class="01-hook-line">employed?</span></span>
+        </span>
+        <span class="01-hook-q 01-hook-q2">
+          <span id="01-hook-l2a" class="01-hook-line">Moving to</span>
+          <span id="01-hook-l2b" class="01-hook-line"><span id="01-hook-zurich">Zurich</span>?</span>
+        </span>
+      </h1>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+  (function () {
+    window.__timelines = window.__timelines || {};
+    const FRAME_ID = "01-hook";
+    const el = (name) => document.getElementById(FRAME_ID + "-" + name);
+    const tl = gsap.timeline({ paused: true });
+
+    /* ---------- Scene 1 chrome: top bar fades in, hairline draws from the left ---------- */
+    tl.fromTo(el("topbar"), { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo(el("toprule"), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 0.05);
+
+    /* ---------- dynamic-content-sequencing: the statement builds beat by beat ----------
+       Each beat is cued to its spoken word (frame-local VO timings); inside a beat the
+       next line's start is earned by the previous line's length. The whole TIMELINE is
+       pre-computed once here, then turned into seek-safe fromTo tweens. */
+    const LEAD = 0.06;          // reveal starts just ahead of the spoken word
+    const SEC_PER_CHAR = 0.03;  // line-to-line stagger inside a beat
+    const CONTENT = [
+      { cue: 0.13, move: "rise",  dur: 0.62, lines: ["l1a", "l1b"] }, // "Self-employed,"
+      { cue: 1.05, move: "slide", dur: 0.55, lines: ["l2a"] },        // "moving (to)"
+      { cue: 1.57, move: "slide", dur: 0.62, lines: ["l2b"] },        // "Zurich?" (payoff, in sage)
+    ];
+
+    const TIMELINE = CONTENT.map((entry) => {
+      const start = entry.cue - LEAD;
+      let offset = 0;
+      const lines = entry.lines.map((name) => {
+        const node = el(name);
+        const line = { node, start: start + offset };
+        offset += node.textContent.trim().length * SEC_PER_CHAR;
+        return line;
+      });
+      const end = lines[lines.length - 1].start + entry.dur;
+      return { ...entry, start, end, lines };
+    });
+
+    TIMELINE.forEach((entry) => {
+      entry.lines.forEach((line) => {
+        if (entry.move === "rise") {
+          // Scene 1: line-by-line masked rise
+          tl.fromTo(
+            line.node,
+            { yPercent: 135, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: entry.dur, ease: "power3.out" },
+            line.start,
+          );
+        } else {
+          // Scene 2: the second question slides up beneath the first
+          tl.fromTo(
+            line.node,
+            { y: 72, opacity: 0 },
+            { y: 0, opacity: 1, duration: entry.dur, ease: "power3.out" },
+            line.start,
+          );
+        }
+      });
+    });
+
+    /* ---------- Scene 2 background: svg-path-draw, horizon strokes left to right ---------- */
+    const payoff = TIMELINE[TIMELINE.length - 1];
+    const HORIZON_START = payoff.start + 0.14;       // as "Zurich" lands (~1.65s)
+    const RIDGE_DUR = 0.55;
+    const WATER_DUR = 0.34;                          // ~62% of the ridge draw
+    const WATER_START = HORIZON_START + RIDGE_DUR * 0.75;
+
+    const measure = (path, fallback) => {
+      let len = 0;
+      try {
+        len = path.getTotalLength();
+      } catch (e) {
+        len = 0;
+      }
+      if (!len || !isFinite(len)) len = fallback;
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = String(len);
+      return len;
+    };
+    const ridge = el("ridge");
+    const water = el("water");
+    const ridgeLen = measure(ridge, 1400);
+    const waterLen = measure(water, 1160);
+
+    tl.fromTo(ridge, { strokeDashoffset: ridgeLen }, { strokeDashoffset: 0, duration: RIDGE_DUR, ease: "power2.out" }, HORIZON_START);
+    tl.fromTo(water, { strokeDashoffset: waterLen }, { strokeDashoffset: 0, duration: WATER_DUR, ease: "power2.out" }, WATER_START);
+
+    /* ---------- Scene 3 (2.4s-end): hold still; pad the timeline to the fixed 2.6s ---------- */
+    tl.to({}, { duration: 0.2 }, 2.4);
+
+    window.__timelines["01-hook"] = tl;
+  })();
+  </script>
+</template>

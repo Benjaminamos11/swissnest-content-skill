@@ -1,0 +1,247 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <style>
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PlayfairDisplay-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-400.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-500.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-600.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-700.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PTSerif-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-400.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-700.woff2") format("woff2");}
+
+    /* Frame root: styled by #root only (never a class on the composition root). */
+    #root {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    /* Full-bleed cream ground — its own full-duration clip on the lowest track. */
+    [id="07-separate-steps-bg"] {
+      position: absolute;
+      inset: 0;
+      background: #f6f3ec;
+    }
+
+    /* Content layer. Container law: everything inside is sized in cqw of this 1080-wide stage. */
+    [id="07-separate-steps-stage"] {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      container-type: size;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    /* Topbar — PT Serif uppercase chrome left, nest mark right. */
+    [id="07-separate-steps-topbar"] {
+      position: absolute;
+      left: 6cqw;
+      right: 6cqw;
+      top: 6.5cqw;
+      height: 8cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    [id="07-separate-steps-label"] {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 2.4cqw;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #52613f;
+      white-space: nowrap;
+    }
+    [id="07-separate-steps-mark"] {
+      display: block;
+      width: 8cqw;
+      height: 8cqw;
+      object-fit: contain;
+    }
+    /* 2px hairline between topbar and content. */
+    [id="07-separate-steps-rule"] {
+      position: absolute;
+      left: 6cqw;
+      right: 6cqw;
+      top: 17.5cqw;
+      height: 2px;
+      background: #52613f;
+      transform-origin: 0 50%;
+    }
+
+    /* Headline — supporting, green on cream, upper third. */
+    [id="07-separate-steps-headline"] {
+      position: absolute;
+      left: 6cqw;
+      right: 6cqw;
+      top: 26cqw;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 11.5cqw;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #52613f;
+    }
+    [class~="07-separate-steps-line"] {
+      display: block;
+      white-space: nowrap;
+    }
+
+    /* Step tiles — the focal subject: three complete cards, generous gaps, one track each. */
+    [id="07-separate-steps-tiles"] {
+      position: absolute;
+      left: 6cqw;
+      right: 6cqw;
+      top: 60cqw;
+    }
+    [class~="07-separate-steps-tile"] {
+      position: relative;
+      box-sizing: border-box;
+      height: 21cqw;
+      margin: 0 0 6.5cqw 0;
+      padding: 3.7cqw 4.2cqw 3.9cqw;
+      border: 2.5px solid #52613f;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #52613f;
+    }
+    /* Fills rotate inside the sand family — never repeated across the column. */
+    [id="07-separate-steps-tile-1"] { background: #f6f3ec; }
+    [id="07-separate-steps-tile-2"] { background: #ece4da; }
+    [id="07-separate-steps-tile-3"] { background: #e3d6c4; color: #3f4b30; }
+
+    [class~="07-separate-steps-head"] {
+      display: flex;
+      align-items: center;
+    }
+    [class~="07-separate-steps-ord"] {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 2.4cqw;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    /* Each tile's own track: a 2px hairline ending in a small square marker. */
+    [class~="07-separate-steps-track"] {
+      flex: 1 1 auto;
+      height: 2px;
+      margin-left: 2.6cqw;
+      background: currentColor;
+      transform-origin: 0 50%;
+    }
+    [class~="07-separate-steps-end"] {
+      flex: 0 0 auto;
+      width: 1.4cqw;
+      height: 1.4cqw;
+      border-radius: 2px;
+      background: currentColor;
+      transform-origin: 50% 50%;
+    }
+    [class~="07-separate-steps-title"] {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 7cqw;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="07-separate-steps" data-width="1080" data-height="1920" data-duration="5.3">
+    <div id="07-separate-steps-bg" class="clip" data-start="0" data-duration="5.3" data-track-index="0"></div>
+
+    <div id="07-separate-steps-stage" class="clip" data-start="0" data-duration="5.3" data-track-index="1">
+      <div id="07-separate-steps-topbar">
+        <span id="07-separate-steps-label">Renting in Zurich</span>
+        <img id="07-separate-steps-mark" src="public/swissnest-mark.png" alt="" />
+      </div>
+      <div id="07-separate-steps-rule"></div>
+
+      <h1 id="07-separate-steps-headline">
+        <span id="07-separate-steps-line-1" class="07-separate-steps-line">Three separate</span>
+        <span id="07-separate-steps-line-2" class="07-separate-steps-line">steps</span>
+      </h1>
+
+      <div id="07-separate-steps-tiles">
+        <div id="07-separate-steps-tile-1" class="07-separate-steps-tile">
+          <div class="07-separate-steps-head">
+            <span class="07-separate-steps-ord">01</span>
+            <span id="07-separate-steps-track-1" class="07-separate-steps-track"></span>
+            <span id="07-separate-steps-end-1" class="07-separate-steps-end"></span>
+          </div>
+          <div class="07-separate-steps-title">Apartment</div>
+        </div>
+
+        <div id="07-separate-steps-tile-2" class="07-separate-steps-tile">
+          <div class="07-separate-steps-head">
+            <span class="07-separate-steps-ord">02</span>
+            <span id="07-separate-steps-track-2" class="07-separate-steps-track"></span>
+            <span id="07-separate-steps-end-2" class="07-separate-steps-end"></span>
+          </div>
+          <div class="07-separate-steps-title">B permit</div>
+        </div>
+
+        <div id="07-separate-steps-tile-3" class="07-separate-steps-tile">
+          <div class="07-separate-steps-head">
+            <span class="07-separate-steps-ord">03</span>
+            <span id="07-separate-steps-track-3" class="07-separate-steps-track"></span>
+            <span id="07-separate-steps-end-3" class="07-separate-steps-end"></span>
+          </div>
+          <div class="07-separate-steps-title">Company registration</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var scope = document.querySelector('[data-composition-id="07-separate-steps"]') || document;
+      function el(name) {
+        var sel = '[id="07-separate-steps-' + name + '"]';
+        return scope.querySelector(sel) || document.querySelector(sel);
+      }
+
+      var tl = gsap.timeline({ paused: true });
+
+      // Scene 1 (0.0–1.0s): chrome + headline fill in; tile 01 is already settling.
+      tl.fromTo(el("label"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0);
+      tl.fromTo(el("mark"), { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      tl.fromTo(el("rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 0.08);
+      tl.fromTo(el("line-1"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.06);
+      tl.fromTo(el("line-2"), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.18);
+
+      // Staggered cascade (grid-card-assemble): each tile fades + slides a short way up into its
+      // own slot on its voice cue — 01 at the open, 02 on "permit" (1.39), 03 on "company
+      // registration" (2.14). Once seated, the tile's own track draws in and its marker lands.
+      var beats = [0.0, 1.28, 2.06];
+      for (var i = 0; i < 3; i++) {
+        var n = i + 1;
+        var t = beats[i];
+        tl.fromTo(el("tile-" + n), { opacity: 0, y: 72 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, t);
+        tl.fromTo(el("track-" + n), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, t + 0.42);
+        tl.fromTo(el("end-" + n), { scale: 0 }, { scale: 1, duration: 0.32, ease: "back.out(1.7)" }, t + 0.92);
+      }
+
+      // On "separate" (3.32): the outer tiles ease apart a touch so the gaps read as separation.
+      tl.fromTo(el("tile-1"), { y: 0 }, { y: -12, duration: 0.55, ease: "power2.inOut", immediateRender: false }, 3.24);
+      tl.fromTo(el("tile-3"), { y: 0 }, { y: 12, duration: 0.55, ease: "power2.inOut", immediateRender: false }, 3.24);
+
+      // Scene 4 (3.8–end): hold still — no further motion, no exit (the root transition is the exit).
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["07-separate-steps"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,330 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <style>
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PlayfairDisplay-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-400.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-500.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-600.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-700.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PTSerif-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-400.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-700.woff2") format("woff2");}
+
+    /* Frame root: styled by #root only (never a class on the composition root). */
+    #root {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    /* Full-bleed cream ground (background role) — its own full-duration clip on the lowest track. */
+    [id="06-save-trips-bg"] {
+      position: absolute;
+      inset: 0;
+      background: #f6f3ec;
+    }
+
+    /* Content layer. Container law: everything inside is sized in cqw of this 1080-wide stage. */
+    [id="06-save-trips-stage"] {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      container-type: size;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    [id="06-save-trips-stage"] * {
+      box-sizing: border-box;
+    }
+
+    /* Topbar — PT Serif uppercase chrome left, nest mark right (same geometry as the sibling frames). */
+    [id="06-save-trips-topbar"] {
+      position: absolute;
+      left: 6cqw;
+      right: 6cqw;
+      top: 6.5cqw;
+      height: 8cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    [id="06-save-trips-label"] {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 2.4cqw;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #52613f;
+      white-space: nowrap;
+    }
+    [id="06-save-trips-mark"] {
+      display: block;
+      width: 8cqw;
+      height: 8cqw;
+      object-fit: contain;
+    }
+    /* 2px hairline between the topbar and the content. */
+    [id="06-save-trips-rule"] {
+      position: absolute;
+      left: 6cqw;
+      right: 6cqw;
+      top: 17.5cqw;
+      height: 2px;
+      background: #52613f;
+      transform-origin: 0 50%;
+    }
+
+    /* The two role cards: equal width, equal height, stacked (comparison-split adapted to 9:16).
+       Complete cards only: full 2.5px border all round, 8px radius, flat, no shadow. */
+    [class~="06-save-trips-card"] {
+      position: absolute;
+      left: 6cqw;
+      width: 88cqw;
+      height: 54cqw;
+      border: 2.5px solid #52613f;
+      border-radius: 8px;
+      padding: 5.5cqw 6cqw;
+      display: flex;
+      flex-direction: column;
+    }
+    [id="06-save-trips-card-1"] {
+      top: 25cqw;
+      background: #f6f3ec;
+    }
+    [id="06-save-trips-card-2"] {
+      top: 83cqw;
+      background: #52613f;
+    }
+
+    /* Label row inside each card. */
+    [class~="06-save-trips-row"] {
+      flex: none;
+      height: 7cqw;
+      display: flex;
+      align-items: center;
+      gap: 2.2cqw;
+    }
+    [class~="06-save-trips-cardlabel"] {
+      display: block;
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 2.4cqw;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    [id="06-save-trips-you"] {
+      color: #52613f;
+    }
+    [id="06-save-trips-nest"] {
+      color: #e3d6c4;
+    }
+    /* Nest mark on a small cream disc (never recoloured). */
+    [id="06-save-trips-disc"] {
+      flex: none;
+      width: 7cqw;
+      height: 7cqw;
+      border-radius: 50%;
+      background: #f6f3ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [id="06-save-trips-disc-mark"] {
+      display: block;
+      width: 5cqw;
+      height: 5cqw;
+      object-fit: contain;
+    }
+
+    /* Hairline between the label row and the headline (between elements, not a box edge). */
+    [class~="06-save-trips-cardrule"] {
+      flex: none;
+      height: 2px;
+      margin-top: 2.4cqw;
+      transform-origin: 0 50%;
+    }
+    [id="06-save-trips-cardrule-1"] {
+      background: #52613f;
+    }
+    [id="06-save-trips-cardrule-2"] {
+      background: #e3d6c4;
+    }
+
+    /* Card headline — Playfair Display 500, the frame's `headline` role scaled for 9:16. */
+    [class~="06-save-trips-head"] {
+      flex: none;
+      margin-top: 3.6cqw;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 9.6cqw;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    [id="06-save-trips-head-1"] {
+      color: #52613f;
+    }
+    [id="06-save-trips-head-2"] {
+      color: #e3d6c4;
+    }
+    /* Line masks: each headline line rises out of its own clipped slot.
+       Bottom padding (cancelled by a negative margin) keeps descenders inside the mask. */
+    [class~="06-save-trips-mask"] {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.2em;
+      margin-bottom: -0.2em;
+      white-space: nowrap;
+    }
+    [class~="06-save-trips-line"] {
+      display: block;
+    }
+
+    /* Card 2 second line — `body` PT Serif 400 in cream on sage. */
+    [id="06-save-trips-body"] {
+      flex: none;
+      margin-top: 3.2cqw;
+      font-family: "PT Serif", serif;
+      font-weight: 400;
+      font-size: 4cqw;
+      line-height: 1.38;
+      color: #f6f3ec;
+      white-space: nowrap;
+    }
+    [class~="06-save-trips-phrase"] {
+      display: inline-block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="06-save-trips" data-width="1080" data-height="1920" data-duration="6.7">
+    <div id="06-save-trips-bg" class="clip" data-start="0" data-duration="6.7" data-track-index="0"></div>
+
+    <div id="06-save-trips-stage" class="clip" data-start="0" data-duration="6.7" data-track-index="1">
+      <div id="06-save-trips-topbar">
+        <span id="06-save-trips-label">SwissNest tip</span>
+        <img id="06-save-trips-mark" src="public/swissnest-mark.png" alt="" />
+      </div>
+      <div id="06-save-trips-rule"></div>
+
+      <!-- Card 1 — YOU: cream with a complete sage border. -->
+      <div id="06-save-trips-card-1" class="06-save-trips-card">
+        <div class="06-save-trips-row">
+          <span id="06-save-trips-you" class="06-save-trips-cardlabel">You</span>
+        </div>
+        <div id="06-save-trips-cardrule-1" class="06-save-trips-cardrule"></div>
+        <div id="06-save-trips-head-1" class="06-save-trips-head">
+          <span class="06-save-trips-mask"><span id="06-save-trips-c1-l1" class="06-save-trips-line">Your trips:</span></span>
+          <span class="06-save-trips-mask"><span id="06-save-trips-c1-l2" class="06-save-trips-line">the homes</span></span>
+          <span class="06-save-trips-mask"><span id="06-save-trips-c1-l3" class="06-save-trips-line">you want most</span></span>
+        </div>
+      </div>
+
+      <!-- Card 2 — SWISSNEST: solid sage fill, sand headline, nest mark on a cream disc. -->
+      <div id="06-save-trips-card-2" class="06-save-trips-card">
+        <div class="06-save-trips-row">
+          <div id="06-save-trips-disc">
+            <img id="06-save-trips-disc-mark" src="public/swissnest-mark.png" alt="" />
+          </div>
+          <span id="06-save-trips-nest" class="06-save-trips-cardlabel">SwissNest</span>
+        </div>
+        <div id="06-save-trips-cardrule-2" class="06-save-trips-cardrule"></div>
+        <div id="06-save-trips-head-2" class="06-save-trips-head">
+          <span class="06-save-trips-mask"><span id="06-save-trips-c2-l1" class="06-save-trips-line">The other</span></span>
+          <span class="06-save-trips-mask"><span id="06-save-trips-c2-l2" class="06-save-trips-line">viewings</span></span>
+        </div>
+        <div id="06-save-trips-body"><span id="06-save-trips-b1" class="06-save-trips-phrase">+ your application,</span> <span id="06-save-trips-b2" class="06-save-trips-phrase">in German</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var FID = "06-save-trips";
+      var scope = document.querySelector('[data-composition-id="' + FID + '"]') || document;
+      function el(name) {
+        var sel = '[id="' + FID + "-" + name + '"]';
+        return scope.querySelector(sel) || document.querySelector(sel);
+      }
+
+      var tl = gsap.timeline({ paused: true });
+
+      // Scene 1 (0.0–0.9s): cream ground; topbar label, nest mark and hairline settle in.
+      tl.fromTo(el("label"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0);
+      tl.fromTo(el("mark"), { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+      tl.fromTo(el("rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 0.08);
+
+      // Scenes 2–3 — dynamic-content-sequencing: a content array is reduced ONCE into a flat
+      // TIMELINE of absolute starts. Each entry is anchored to its voice cue (frame-local word
+      // time), never earlier than the previous entry + MIN_GAP; its reveal length grows with its
+      // text (BASE + chars × SEC_PER_CHAR), so longer lines get more time to land.
+      var BASE = 0.5;
+      var SEC_PER_CHAR = 0.012;
+      var MIN_GAP = 0.08;
+      var FIXED = { card: 0.8, rule: 0.65, disc: 0.5 };
+      var LEAD = { card: 0, label: 0, rule: 0, disc: 0, line: 0.12, body: 0.12 };
+      var CONTENT = [
+        // Scene 2 — card 1 on "save your trips" (save 0.15), lines on trips / homes / you want most.
+        { id: "card-1", kind: "card", text: "", cue: 0.15 },
+        { id: "you", kind: "label", text: "YOU", cue: 0.4 },
+        { id: "cardrule-1", kind: "rule", text: "", cue: 0.48 },
+        { id: "c1-l1", kind: "line", text: "Your trips:", cue: 0.75 },
+        { id: "c1-l2", kind: "line", text: "the homes", cue: 1.55 },
+        { id: "c1-l3", kind: "line", text: "you want most", cue: 1.93 },
+        // Scene 3 — card 2 on "We can view" (We 2.89), headline on "view the rest",
+        // second line on "apply in German" (apply 4.48, in 4.82).
+        { id: "card-2", kind: "card", text: "", cue: 2.89 },
+        { id: "disc", kind: "disc", text: "", cue: 3.04 },
+        { id: "nest", kind: "label", text: "SWISSNEST", cue: 3.12 },
+        { id: "cardrule-2", kind: "rule", text: "", cue: 3.2 },
+        { id: "c2-l1", kind: "line", text: "The other", cue: 3.39 },
+        { id: "c2-l2", kind: "line", text: "viewings", cue: 3.59 },
+        { id: "b1", kind: "body", text: "+ your application,", cue: 4.48 },
+        { id: "b2", kind: "body", text: "in German", cue: 4.82 },
+      ];
+
+      var prevStart = -1;
+      var TIMELINE = CONTENT.map(function (entry) {
+        var start = Math.max(entry.cue - LEAD[entry.kind], prevStart + MIN_GAP);
+        var dur = FIXED[entry.kind] || BASE + entry.text.length * SEC_PER_CHAR;
+        prevStart = start;
+        return { id: entry.id, kind: entry.kind, start: start, dur: dur, end: start + dur };
+      });
+
+      var MOTION = {
+        card: function (t, e) {
+          tl.fromTo(t, { opacity: 0, y: 96 }, { opacity: 1, y: 0, duration: e.dur, ease: "power3.out" }, e.start);
+        },
+        label: function (t, e) {
+          tl.fromTo(t, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: e.dur, ease: "power2.out" }, e.start);
+        },
+        rule: function (t, e) {
+          tl.fromTo(t, { scaleX: 0 }, { scaleX: 1, duration: e.dur, ease: "power2.inOut" }, e.start);
+        },
+        disc: function (t, e) {
+          tl.fromTo(t, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: e.dur, ease: "back.out(1.6)" }, e.start);
+        },
+        line: function (t, e) {
+          tl.fromTo(t, { yPercent: 110 }, { yPercent: 0, duration: e.dur, ease: "power3.out" }, e.start);
+        },
+        body: function (t, e) {
+          tl.fromTo(t, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: e.dur, ease: "power3.out" }, e.start);
+        },
+      };
+      TIMELINE.forEach(function (e) {
+        MOTION[e.kind](el(e.id), e);
+      });
+
+      // Scene 4 (5.4s–end): hold still — no idle loop, no exit (the root transition is the exit).
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[FID] = tl;
+    })();
+  </script>
+</template>

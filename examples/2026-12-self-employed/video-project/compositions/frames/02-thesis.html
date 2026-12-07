@@ -1,0 +1,333 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" integrity="sha384-sG0Hv1tP1lZCk9KQmrIbY/XNwi+OY84GQqhMscbnsoBFqAz8KNCil1kvfL3Hbbk2" crossorigin="anonymous"></script>
+  <style>
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PlayfairDisplay-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-400.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-500.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-600.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-700.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PTSerif-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-400.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-700.woff2") format("woff2");}
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      color: #e3d6c4;
+    }
+
+    /* ---- background: full-bleed deep sage field (lowest track) ---- */
+    [id="02-thesis-ground"] {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #52613f;
+    }
+
+    [id="02-thesis-stage"] {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* ---- topbar: the spine (label left, nest mark right) + sand hairline ---- */
+    [id="02-thesis-topbar"] {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 112px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    [id="02-thesis-toplabel"] {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e3d6c4;
+      white-space: nowrap;
+    }
+    [id="02-thesis-markdisc"] {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #e3d6c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [id="02-thesis-mark"] {
+      display: block;
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+    }
+    [id="02-thesis-toprule"] {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 240px;
+      height: 2px;
+      background: #e3d6c4;
+    }
+
+    /* ---- the old belief: label + sand card holding "Swiss payslips" ---- */
+    [id="02-thesis-belief"] {
+      position: absolute;
+      left: 0;
+      top: 480px;
+      width: 1080px;
+    }
+    [id="02-thesis-label"] {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 34px;
+      height: 34px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #e3d6c4;
+      white-space: nowrap;
+    }
+    [id="02-thesis-card"] {
+      position: relative;
+      width: 820px;
+      height: 200px;
+      margin: 34px auto 0;
+      background: #e3d6c4;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [id="02-thesis-struck"] {
+      position: relative;
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 104px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #3f4b30;
+      white-space: nowrap;
+    }
+    [id="02-thesis-strike"] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 820px;
+      height: 200px;
+      overflow: visible;
+    }
+    [id="02-thesis-strike-path"] {
+      fill: none;
+      stroke: #b9a590;
+      stroke-width: 6;
+      stroke-linecap: round;
+    }
+
+    /* ---- the thesis (focal): display sand, three lines, centered ---- */
+    [id="02-thesis-line"] {
+      position: absolute;
+      left: 54px;
+      top: 696px;
+      width: 972px;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 166px;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-align: center;
+      color: #e3d6c4;
+    }
+    [class~="02-thesis-row"] {
+      display: block;
+      white-space: nowrap;
+    }
+    [class~="02-thesis-word"] {
+      display: inline-block;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="02-thesis"
+    data-start="0"
+    data-duration="6.3"
+    data-width="1080"
+    data-height="1920"
+  >
+    <!-- background: full-duration deep sage field -->
+    <div id="02-thesis-ground" class="clip" data-start="0" data-duration="6.3" data-track-index="0"></div>
+
+    <!-- the shot -->
+    <div id="02-thesis-stage" class="clip" data-start="0" data-duration="6.3" data-track-index="1">
+      <div id="02-thesis-topbar">
+        <span id="02-thesis-toplabel">Renting in Zurich</span>
+        <div id="02-thesis-markdisc">
+          <img id="02-thesis-mark" src="public/swissnest-mark.png" alt="" />
+        </div>
+      </div>
+      <div id="02-thesis-toprule"></div>
+
+      <!-- supporting: the old belief on its sand card -->
+      <div id="02-thesis-belief">
+        <div id="02-thesis-label">You can rent without</div>
+        <div id="02-thesis-card">
+          <span id="02-thesis-struck">Swiss payslips</span>
+          <!-- svg-path-draw: the taupe strike, in card coordinates -->
+          <svg id="02-thesis-strike" width="820" height="200" viewBox="0 0 820 200" aria-hidden="true">
+            <path id="02-thesis-strike-path" d="M70 113 L750 113" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- foreground subject: the thesis, built word by word -->
+      <p id="02-thesis-line">
+        <span class="02-thesis-row"><span id="02-thesis-w1" class="02-thesis-word">Show</span> <span id="02-thesis-w2" class="02-thesis-word">how</span></span>
+        <span class="02-thesis-row"><span id="02-thesis-w3" class="02-thesis-word">you’ll</span> <span id="02-thesis-w4" class="02-thesis-word">cover</span></span>
+        <span class="02-thesis-row"><span id="02-thesis-w5" class="02-thesis-word">the</span> <span id="02-thesis-w6" class="02-thesis-word">rent.</span></span>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var ID = "02-thesis";
+      var scope = document.querySelector('[data-composition-id="' + ID + '"]') || document;
+      function el(name) {
+        return scope.querySelector('[id="' + ID + "-" + name + '"]');
+      }
+
+      // Spoken-word onsets for this frame (frame-local seconds, from the voice track).
+      var CUE = {
+        you: 0.04,
+        can: 0.22,
+        rent: 0.42,
+        without: 1.49,
+        swiss: 2.02,
+        payslips: 2.35,
+        you2: 3.08,
+        show: 3.78,
+        how: 4.01,
+        youll: 4.18,
+        cover: 4.52,
+        the: 4.84,
+        rentEnd: 4.98,
+      };
+      var LEAD = 0.06; // a visual lands a hair ahead of its word
+      var MIN_GAP = 0.12; // sequencer floor between two entrances
+
+      // dynamic-content-sequencing: pre-compute each item's absolute window ONCE from its
+      // voice cue (start = cue - lead, never closer than MIN_GAP to the previous start;
+      // end = the next item's start, or the frame end).
+      function sequence(items, frameEnd) {
+        var out = [];
+        var prev = -Infinity;
+        for (var i = 0; i < items.length; i++) {
+          var start = Math.max(0, items[i].cue - LEAD, prev + MIN_GAP);
+          out.push({ el: items[i].el, start: start, end: frameEnd });
+          if (i > 0) out[i - 1].end = start;
+          prev = start;
+        }
+        return out;
+      }
+
+      var FRAME_END = 5.8;
+      var tl = gsap.timeline({ paused: true });
+
+      // ---- Scene 1 (0.0-1.6s): sage ground; label, then the sand "Swiss payslips" card ----
+      var BELIEF = sequence(
+        [
+          { el: el("label"), cue: CUE.you },
+          { el: el("card"), cue: CUE.can },
+        ],
+        FRAME_END
+      );
+      tl.fromTo(
+        BELIEF[0].el,
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
+        BELIEF[0].start
+      );
+      tl.fromTo(
+        BELIEF[1].el,
+        { opacity: 0, y: 44, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "power3.out" },
+        BELIEF[1].start
+      );
+
+      // ---- Scene 2 (1.6-2.8s): "without Swiss payslips" -> taupe strike lands on "payslips" ----
+      // svg-path-draw setup: measured length, one dash, offset fully out.
+      var pen = el("strike-path");
+      var penLen = 0;
+      try {
+        penLen = pen.getTotalLength();
+      } catch (e) {
+        penLen = 0;
+      }
+      if (!penLen || !isFinite(penLen)) penLen = 680;
+      pen.style.strokeDasharray = penLen + " " + penLen;
+      pen.style.strokeDashoffset = penLen;
+
+      tl.fromTo(
+        pen,
+        { strokeDashoffset: penLen },
+        { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" },
+        CUE.swiss - 0.1 // pen crosses "Swiss", lifts on "payslips"
+      );
+      // the card steps back: dims to 45% ...
+      tl.fromTo(
+        el("card"),
+        { opacity: 1 },
+        { opacity: 0.45, duration: 0.6, immediateRender: false, ease: "power1.out" },
+        CUE.payslips + 0.1
+      );
+      // ... and the whole belief shrinks upward, making room beneath (calm slide)
+      tl.fromTo(
+        el("belief"),
+        { y: 0, scale: 1, transformOrigin: "50% 0%" },
+        { y: -60, scale: 0.78, transformOrigin: "50% 0%", duration: 0.85, ease: "power2.inOut" },
+        CUE.payslips + 0.18
+      );
+
+      // ---- Scene 3 (2.8-5.0s): the thesis builds word by word from "show" ----
+      var THESIS = sequence(
+        [
+          { el: el("w1"), cue: CUE.show },
+          { el: el("w2"), cue: CUE.how },
+          { el: el("w3"), cue: CUE.youll },
+          { el: el("w4"), cue: CUE.cover },
+          { el: el("w5"), cue: CUE.the },
+          { el: el("w6"), cue: CUE.rentEnd },
+        ],
+        FRAME_END
+      );
+      for (var i = 0; i < THESIS.length; i++) {
+        tl.fromTo(
+          THESIS[i].el,
+          { opacity: 0, y: 40, filter: "blur(6px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" },
+          THESIS[i].start
+        );
+      }
+
+      // ---- Scene 4 (5.0s-end): hold still (last word settles by ~5.5s; no exit) ----
+      tl.to({}, { duration: 0 }, FRAME_END);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[ID] = tl;
+    })();
+  </script>
+</template>

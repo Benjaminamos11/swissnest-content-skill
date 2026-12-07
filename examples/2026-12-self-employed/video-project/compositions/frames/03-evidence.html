@@ -1,0 +1,351 @@
+<template>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <style>
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PlayfairDisplay-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-400.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-500.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:600;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-600.woff2") format("woff2");}
+    @font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PlayfairDisplay-700.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:italic;font-display:block;src:url("assets/fonts/PTSerif-400-Italic.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:400;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-400.woff2") format("woff2");}
+    @font-face{font-family:"PT Serif";font-weight:700;font-style:normal;font-display:block;src:url("assets/fonts/PTSerif-700.woff2") format("woff2");}
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      color: #36302a;
+      font-family: "PT Serif", serif;
+    }
+
+    /* ---- background: full-bleed cream field ---- */
+    #f03-evidence-ground {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #f6f3ec;
+    }
+
+    /* ---- topbar: the spine (label left, nest mark right) + green hairline ---- */
+    #f03-evidence-topbar {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 112px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #f03-evidence-toplabel {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #52613f;
+      white-space: nowrap;
+    }
+    #f03-evidence-markdisc {
+      width: 96px;
+      height: 96px;
+      box-sizing: border-box;
+      border-radius: 50%;
+      border: 2px solid #52613f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #f03-evidence-mark {
+      display: block;
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+    }
+    #f03-evidence-toprule {
+      position: absolute;
+      left: 64px;
+      right: 64px;
+      top: 240px;
+      height: 2px;
+      background: #52613f;
+    }
+
+    /* ---- camera: one wrapper for the slow push under the whole shot ---- */
+    #f03-evidence-cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 1000px;
+    }
+
+    /* ---- supporting: headline, top third, left ---- */
+    #f03-evidence-headline {
+      position: absolute;
+      left: 64px;
+      top: 296px;
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 108px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #52613f;
+    }
+    .f03-evidence-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    /* ---- foreground subject: four complete sand tiles, 2.5px sage border all round ---- */
+    .f03-evidence-tile {
+      position: absolute;
+      left: 64px;
+      width: 952px;
+      height: 192px;
+      box-sizing: border-box;
+      padding: 0 44px;
+      background: #e3d6c4;
+      border: 2.5px solid #52613f;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+    }
+    #f03-evidence-tile-1 { top: 566px; }
+    #f03-evidence-tile-2 { top: 794px; }
+    #f03-evidence-tile-3 { top: 1022px; }
+    #f03-evidence-tile-4 { top: 1250px; }
+
+    .f03-evidence-check {
+      flex: 0 0 88px;
+      width: 88px;
+      height: 88px;
+      margin-right: 40px;
+      border-radius: 50%;
+      background: #7a8466;
+    }
+    .f03-evidence-check svg {
+      display: block;
+      width: 88px;
+      height: 88px;
+    }
+    .f03-evidence-tick {
+      fill: none;
+      stroke: #f6f3ec;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .f03-evidence-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .f03-evidence-ordinal {
+      font-family: "PT Serif", serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #3f4b30;
+      margin-bottom: 14px;
+    }
+    .f03-evidence-label {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 66px;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      color: #36302a;
+      white-space: nowrap;
+      padding: 4px 0 10px;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="03-evidence"
+    data-start="0"
+    data-duration="7.1"
+    data-width="1080"
+    data-height="1920"
+  >
+    <div
+      id="f03-evidence-ground"
+      class="clip"
+      data-start="0"
+      data-duration="7.1"
+      data-track-index="0"
+    ></div>
+
+    <div id="f03-evidence-topbar">
+      <span id="f03-evidence-toplabel">Renting in Zurich</span>
+      <div id="f03-evidence-markdisc">
+        <img id="f03-evidence-mark" src="public/swissnest-mark.png" alt="" />
+      </div>
+    </div>
+    <div id="f03-evidence-toprule"></div>
+
+    <div id="f03-evidence-cam">
+      <h1 id="f03-evidence-headline">
+        <span id="f03-evidence-line-1" class="f03-evidence-line">Proof instead</span>
+        <span id="f03-evidence-line-2" class="f03-evidence-line">of payslips</span>
+      </h1>
+
+      <div id="f03-evidence-tile-1" class="f03-evidence-tile">
+        <div id="f03-evidence-check-1" class="f03-evidence-check">
+          <svg viewBox="0 0 88 88" aria-hidden="true">
+            <path id="f03-evidence-tick-1" class="f03-evidence-tick" d="M27 45 L39 57 L62 32" stroke-dasharray="54" stroke-dashoffset="0" />
+          </svg>
+        </div>
+        <div class="f03-evidence-text">
+          <div id="f03-evidence-ordinal-1" class="f03-evidence-ordinal">01</div>
+          <div id="f03-evidence-label-1" class="f03-evidence-label">Foreign tax assessment</div>
+        </div>
+      </div>
+
+      <div id="f03-evidence-tile-2" class="f03-evidence-tile">
+        <div id="f03-evidence-check-2" class="f03-evidence-check">
+          <svg viewBox="0 0 88 88" aria-hidden="true">
+            <path id="f03-evidence-tick-2" class="f03-evidence-tick" d="M27 45 L39 57 L62 32" stroke-dasharray="54" stroke-dashoffset="0" />
+          </svg>
+        </div>
+        <div class="f03-evidence-text">
+          <div id="f03-evidence-ordinal-2" class="f03-evidence-ordinal">02</div>
+          <div id="f03-evidence-label-2" class="f03-evidence-label">Documented dividends</div>
+        </div>
+      </div>
+
+      <div id="f03-evidence-tile-3" class="f03-evidence-tile">
+        <div id="f03-evidence-check-3" class="f03-evidence-check">
+          <svg viewBox="0 0 88 88" aria-hidden="true">
+            <path id="f03-evidence-tick-3" class="f03-evidence-tick" d="M27 45 L39 57 L62 32" stroke-dasharray="54" stroke-dashoffset="0" />
+          </svg>
+        </div>
+        <div class="f03-evidence-text">
+          <div id="f03-evidence-ordinal-3" class="f03-evidence-ordinal">03</div>
+          <div id="f03-evidence-label-3" class="f03-evidence-label">A partner’s income</div>
+        </div>
+      </div>
+
+      <div id="f03-evidence-tile-4" class="f03-evidence-tile">
+        <div id="f03-evidence-check-4" class="f03-evidence-check">
+          <svg viewBox="0 0 88 88" aria-hidden="true">
+            <path id="f03-evidence-tick-4" class="f03-evidence-tick" d="M27 45 L39 57 L62 32" stroke-dasharray="54" stroke-dashoffset="0" />
+          </svg>
+        </div>
+        <div class="f03-evidence-text">
+          <div id="f03-evidence-ordinal-4" class="f03-evidence-ordinal">04</div>
+          <div id="f03-evidence-label-4" class="f03-evidence-label">Proof of savings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var FID = "03-evidence";
+      var DURATION = 6.6;
+      var tl = gsap.timeline({ paused: true });
+
+      // ---- dynamic-content-sequencing: one content array, reduced ONCE into a flat
+      // TIMELINE of absolute starts. Headline lines are paced by length; each tile is
+      // anchored to the voice word it names (frame-local seconds).
+      var BASE_DURATION = 0.1;
+      var SEC_PER_CHAR = 0.02;
+      var CONTENT = [
+        { sel: "#f03-evidence-line-1", kind: "line", text: "Proof instead" },
+        { sel: "#f03-evidence-line-2", kind: "line", text: "of payslips" },
+        { n: "1", kind: "tile", cue: 0.72 }, // "foreign"
+        { n: "2", kind: "tile", cue: 2.15 }, // "documented"
+        { n: "3", kind: "tile", cue: 3.62 }, // "a partner's"
+        { n: "4", kind: "tile", cue: 4.86 }, // "proof"
+      ];
+      var cumulative = 0;
+      var SEQUENCE = CONTENT.map(function (entry) {
+        var start = typeof entry.cue === "number" ? entry.cue : cumulative;
+        if (entry.kind === "line") {
+          cumulative = start + BASE_DURATION + entry.text.length * SEC_PER_CHAR;
+        }
+        return { entry: entry, start: start };
+      });
+
+      // ---- Scene 1 (0.0-0.7s): headline rises line by line, green, top third, left ----
+      function revealLine(sel, t) {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: 44 },
+          { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+          t
+        );
+      }
+
+      // ---- Scenes 2-5: grid-card-assemble, vertical-list BUILD sub-mode ----
+      // card slides a short path up into its slot; ✓ disc spring-pops; the tick draws;
+      // the ordinal lifts; the label mask-wipes left to right. All land on the cue word.
+      function revealTile(n, cue) {
+        var card = "#f03-evidence-tile-" + n;
+        var check = "#f03-evidence-check-" + n;
+        var tick = "#f03-evidence-tick-" + n;
+        var ordinal = "#f03-evidence-ordinal-" + n;
+        var label = "#f03-evidence-label-" + n;
+
+        tl.fromTo(
+          card,
+          { opacity: 0, y: 72 },
+          { opacity: 1, y: 0, duration: 0.72, ease: "power3.out" },
+          cue - 0.3
+        );
+        tl.fromTo(
+          check,
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.2)" },
+          cue - 0.06
+        );
+        tl.fromTo(
+          tick,
+          { strokeDashoffset: 54 },
+          { strokeDashoffset: 0, duration: 0.38, ease: "power2.inOut" },
+          cue + 0.14
+        );
+        tl.fromTo(
+          ordinal,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+          cue - 0.02
+        );
+        tl.fromTo(
+          label,
+          { clipPath: "inset(0% 100% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.62, ease: "power2.out" },
+          cue + 0.02
+        );
+      }
+
+      SEQUENCE.forEach(function (item) {
+        if (item.entry.kind === "line") revealLine(item.entry.sel, item.start);
+        else revealTile(item.entry.n, item.start);
+      });
+
+      // ---- macro camera: a barely-there steady push under the whole shot;
+      // Scene 6 (6.2s-end) reads as a held, settled list ----
+      tl.fromTo(
+        "#f03-evidence-cam",
+        { scale: 1 },
+        { scale: 1.014, duration: DURATION, ease: "none" },
+        0
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines[FID] = tl;
+    })();
+  </script>
+</template>
